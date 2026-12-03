@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#103a34">
+  <title>مراجعة أشعة الصدر</title>
+  <link rel="stylesheet" href="/app.css">
+  <script defer src="/app.js"></script>
+</head>
+<body>
+  <header class="mast">
+    <div class="mast-inner">
+      <span class="wordmark"><span class="brand-mark" aria-hidden="true"></span>مراجعة أشعة الصدر</span>
+      <span class="local"><span aria-hidden="true"></span>معالجة محلية</span>
+    </div>
+  </header>
+
+  <main class="shell">
+    <p><a href="/paired">Two-view review in English</a></p>
+    <div id="intake">
+    <div class="intake-heading"><h1>مراجعة دراسة أشعة</h1>
+      <button type="button" id="return-review" class="link-button" hidden>العودة إلى المراجعة</button></div>
+    <p class="intro">أضف صورة الصدر الأمامية وتقريرها لمراجعة الجُمل المرتبطة بإشارات الصورة. ويمكنك البدء بالصورة وحدها.</p>
+    <form id="study-form">
+      <div class="input-grid">
+        <section class="panel input-panel" aria-labelledby="image-heading">
+          <div class="section-heading"><h2 id="image-heading">صورة الأشعة</h2><span class="field-state">مطلوبة</span></div>
+          <div class="image-input" id="image-drop">
+            <div class="empty-image" id="empty-image">
+              <span class="scan-frame" aria-hidden="true"></span>
+              <strong>اسحب صورة الأشعة هنا</strong>
+              <span class="hint">PNG أو JPEG حتى ٨ ميجابايت</span>
+              <button id="choose-image" class="btn secondary" type="button">اختيار صورة</button>
+            </div>
+            <div class="preview" id="preview" hidden>
+              <img id="image-preview" alt="معاينة صورة الأشعة المختارة">
+            </div>
+          </div>
+          <input type="file" id="image-file" accept="image/png,image/jpeg" hidden>
+          <div class="file-controls" id="image-controls" hidden>
+            <span id="image-name" dir="auto"></span>
+            <button type="button" class="link-button" id="replace-image">تغيير الصورة</button>
+            <button type="button" class="link-button muted" id="remove-image">إزالة</button>
+          </div>
+          <p class="field-error" id="image-error" role="alert" hidden></p>
+        </section>
+
+        <section class="panel input-panel" aria-labelledby="report-heading">
+          <div class="section-heading"><h2 id="report-heading"><label for="report">التقرير الأصلي</label></h2><span class="field-state">اختياري</span></div>
+          <p class="report-help" id="report-help">الصق نص التقرير بالإنجليزي أو اختَر ملفًا نصيًا.</p>
+          <textarea id="report" lang="en" dir="ltr" placeholder="Findings: …&#10;Impression: …" maxlength="30000" spellcheck="false" aria-describedby="report-help"></textarea>
+          <div class="report-actions">
+            <button class="link-button" id="choose-text" type="button">اختيار ملف TXT</button>
+            <button class="btn subtle" id="summarize" type="button" disabled>تلخيص التقرير</button>
+          </div>
+          <input type="file" id="text-file" accept=".txt,text/plain" hidden>
+          <p class="field-error" id="text-error" role="alert" hidden></p>
+          <section id="summary-box" class="summary-box" aria-live="polite" hidden>
+            <h3 id="summary-heading">خلاصة التقرير</h3>
+            <p id="summary-text" dir="ltr" lang="en"></p>
+          </section>
+        </section>
+      </div>
+      <div class="submit-bar">
+        <button class="btn primary" type="submit" id="submit-review">مراجعة الدراسة</button>
+        <button class="link-button" type="button" id="load-example" hidden>استخدام حالة تجريبية</button>
+        <p class="working" id="work-state" role="status" aria-live="polite"></p>
+      </div>
+      <p class="field-error" id="form-error" role="alert" hidden></p>
+    </form>
+    </div>
+
+    <section class="results" id="results" aria-labelledby="result-heading" hidden>
+      <div class="case-nav"><button id="change-study" type="button" class="link-button">العودة إلى ملفات الدراسة</button><bdi class="study-name" id="study-name"></bdi></div>
+      <div class="case-top">
+        <div><h1 tabindex="-1" id="result-heading">مراجعة الدراسة</h1><p id="case-overview" class="case-overview"></p></div>
+        <button id="export-pdf" type="button" class="btn primary">تنزيل المراجعة PDF</button>
+      </div>
+      <p id="export-status" class="feedback" role="status" hidden></p>
+      <div class="case-grid">
+        <section class="film-panel" aria-labelledby="film-heading">
+          <div class="film-head"><h2 id="film-heading">الصورة الأمامية</h2>
+            <button id="open-zoom" type="button" class="film-button">تكبير الصورة</button></div>
+          <div class="film"><img id="case-image" alt="صورة الصدر الأمامية المرفوعة"></div>
+        </section>
+        <section class="reading-panel" aria-labelledby="reading-heading">
+          <div class="reading-head"><h2 id="reading-heading">التقرير الأصلي</h2><span id="report-language" lang="en" dir="ltr">EN</span></div>
+          <p id="reading-tip" class="help" hidden></p>
+          <div id="original-text" class="original-text" lang="en" dir="ltr"></div>
+          <div id="image-only-panel" hidden><p id="image-only-guidance" class="help"></p><ul class="notice-list" id="image-signals"></ul></div>
+          <div class="editor" id="issue-editor" role="region" aria-labelledby="editor-heading" hidden>
+            <h3 id="editor-heading" tabindex="-1">مراجعة الجملة</h3>
+            <div id="issue-reasons"></div>
+            <fieldset class="actions-set"><legend>قرار المراجع</legend><div class="action-group" id="decision-buttons"></div></fieldset>
+            <div id="edit-field" hidden><label for="replacement">الصياغة التي تقترحها</label><textarea id="replacement" lang="en" dir="ltr" spellcheck="false"></textarea></div>
+          </div>
+        </section>
+      </div>
+      <section id="unmentioned-panel" class="lower-section" aria-labelledby="unmentioned-heading" hidden><h2 id="unmentioned-heading">ملاحظات خارج جُمل التقرير</h2>
+        <p id="unmentioned-help" class="help"></p><div id="unmentioned-list" class="notice-list"></div></section>
+      <section id="editorial-panel" class="lower-section" aria-labelledby="editorial-heading">
+        <h2 id="editorial-heading">ملاحظات المراجع</h2>
+        <div id="draft-block" hidden><label for="draft">مسودة الدراسة</label>
+          <textarea id="draft" rows="4" dir="auto" placeholder="اكتب المسودة التي تريد تضمينها في الملف." maxlength="30000"></textarea></div>
+        <label for="reviewer-notes">ملاحظات تُرفَق بالمراجعة (اختياري)</label>
+        <textarea id="reviewer-notes" dir="auto" rows="2" maxlength="4000" placeholder="أضف تعليقك على الدراسة."></textarea>
+        <details id="revised-wrap" class="revised"><summary>معاينة التقرير بعد المراجعة</summary>
+          <p id="revised-text" class="report-prose" lang="en" dir="ltr"></p></details>
+      </section>
+      <details class="all-findings" id="all-findings"><summary>تفاصيل العلامات ودرجات النماذج</summary>
+        <div class="filters" role="group" aria-label="تصفية العلامات" id="filters"></div>
+        <div class="finding-list" id="finding-list"></div></details>
+    </section>
+    <p class="research-note">نسخة بحثية للتعلّم. قراءة الأشعة الطبية تحتاج إلى طبيب مختص.</p>
+  </main>
+  <dialog id="zoom-dialog" aria-labelledby="zoom-heading">
+    <div class="zoom-header"><h2 id="zoom-heading">عرض صورة الأشعة</h2><button type="button" class="film-button" id="close-zoom">إغلاق</button></div>
+    <div id="zoom-scroll"><img id="zoom-image" alt="صورة الأشعة الأصلية مكبّرة"></div>
+    <div class="zoom-tools"><button type="button" id="zoom-out" class="film-button">تصغير −</button>
+      <output id="zoom-level" dir="ltr">100%</output><button type="button" id="zoom-in" class="film-button">تكبير +</button></div>
+  </dialog>
+</body>
+</html>

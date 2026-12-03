@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Chest X-ray Study Review</title>
+  <link rel="stylesheet" href="/paired.css">
+  <script defer src="/paired.js"></script>
+</head>
+<body>
+  <header><div>Chest X-ray Study Review</div></header>
+  <main>
+    <h1>Review a chest study</h1>
+    <p class="intro">Upload both views and paste the English radiology report from the same exam.</p>
+    <form id="pair-form">
+      <div class="grid">
+        <label class="card">Frontal X-ray<input required type="file" id="frontal" accept="image/png,image/jpeg"></label>
+        <label class="card">Lateral X-ray<input required type="file" id="lateral" accept="image/png,image/jpeg"></label>
+      </div>
+      <label class="card">Original report<textarea required id="report" rows="6" maxlength="30000" placeholder="Findings: …&#10;Impression: …"></textarea></label>
+      <button type="submit" id="submit">Review study</button>
+      <button type="button" id="example" class="secondary">Load sample study</button>
+      <p id="status" role="status"></p>
+    </form>
+    <section id="results" hidden aria-labelledby="result-title">
+      <h2 id="result-title" tabindex="-1">Study results</h2>
+      <div class="grid">
+        <figure><img id="frontal-image" alt="Uploaded frontal chest X-ray"><figcaption>Frontal view</figcaption></figure>
+        <figure><img id="lateral-image" alt="Uploaded lateral chest X-ray"><figcaption>Lateral view</figcaption></figure>
+      </div>
+      <div class="grid">
+        <article class="card"><h3>Patient Summary</h3><p class="muted">Selected medical terms are explained in plain English.</p><div id="patient"></div></article>
+        <article class="card"><h3>Doctor Notes</h3><p id="image-note" class="note"></p><div id="doctor"></div></article>
+      </div>
+      <p class="muted">Research prototype. Review the results with a qualified clinician.</p>
+    </section>
+  </main>
+</body>
+</html>

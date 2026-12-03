@@ -1,0 +1,24 @@
+:root { color-scheme: light; font-family: "Segoe UI", sans-serif; color: #172e31; background: #f1f5f3; }
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body { margin: 0; }
+header { background: #163a3c; color: white; padding: 1rem 1.3rem; font-weight: 650; }
+header div, main { max-width: 1040px; margin-inline: auto; }
+main { padding: 2rem 1.25rem; }
+h1, h2, h3, h4 { margin: 0 0 .6rem; }
+.intro, .muted { color: #435d60; }
+.grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; margin-block: 1rem; }
+.card { background: white; border: 1px solid #bdd0cb; padding: 1rem; border-radius: 10px; }
+label.card { display: grid; gap: .65rem; font-weight: 600; }
+textarea { resize: vertical; padding: .7rem; border: 1px solid #90aba4; border-radius: 5px; font: inherit; font-weight: 400; }
+input { max-width: 100%; }
+button { padding: .7rem 1.2rem; margin-top: 1rem; font: inherit; background: #126055; color: white; border: 0; border-radius: 6px; cursor: pointer; }
+button:disabled { opacity: .65; cursor: wait; }
+.secondary { background: transparent; color: #126055; border: 1px solid #126055; margin-inline-start: .5rem; }
+#status { min-height: 1.3em; }
+figure { margin: 0; background: #112223; color: white; border-radius: 8px; overflow: hidden; }
+figure img { width: 100%; height: min(43vw, 330px); min-height: 200px; display: block; object-fit: contain; background: #080d0d; }
+figcaption { padding: .7rem; }
+article p { white-space: pre-wrap; overflow-wrap: anywhere; line-height: 1.55; }
+.note { border-left: 3px solid #a4671b; padding: .65rem; background: #f9f3e8; }
+@media (max-width: 630px) { .grid { grid-template-columns: 1fr; } }
